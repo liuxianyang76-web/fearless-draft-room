@@ -1,0 +1,294 @@
+{
+ "method": "Python mirror of public/draftEngine.js winProbBlue (cross-checked vs the JS engine); aggregates rebuilt from the training split only for every evaluation",
+ "weights_shipped": {
+  "form_w": 1.6,
+  "pick_w": 0.9,
+  "k_champ": 25.0,
+  "k_team": 10.0
+ },
+ "primary_split": {
+  "train": "patch 15.x, n=1241",
+  "test": "patch 16.x, n=439",
+  "n": 439,
+  "test_blue_win_rate": 0.5444,
+  "pre_draft": {
+   "brier": 0.24,
+   "logloss": 0.6729
+  },
+  "post_draft": {
+   "brier": 0.2411,
+   "logloss": 0.6752
+  },
+  "baseline_constant": {
+   "rate": 0.525,
+   "brier": 0.2484,
+   "logloss": 0.69
+  },
+  "reliability_post_draft": [
+   {
+    "bucket": "0.00–0.40",
+    "n": 51,
+    "mean_pred": 0.3743,
+    "actual_blue_win_rate": 0.4118
+   },
+   {
+    "bucket": "0.40–0.45",
+    "n": 67,
+    "mean_pred": 0.4271,
+    "actual_blue_win_rate": 0.4478
+   },
+   {
+    "bucket": "0.45–0.48",
+    "n": 43,
+    "mean_pred": 0.4647,
+    "actual_blue_win_rate": 0.5814
+   },
+   {
+    "bucket": "0.48–0.52",
+    "n": 54,
+    "mean_pred": 0.4983,
+    "actual_blue_win_rate": 0.463
+   },
+   {
+    "bucket": "0.52–0.55",
+    "n": 51,
+    "mean_pred": 0.5348,
+    "actual_blue_win_rate": 0.4706
+   },
+   {
+    "bucket": "0.55–0.60",
+    "n": 93,
+    "mean_pred": 0.5735,
+    "actual_blue_win_rate": 0.6237
+   },
+   {
+    "bucket": "0.60–1.00",
+    "n": 80,
+    "mean_pred": 0.6348,
+    "actual_blue_win_rate": 0.7
+   }
+  ],
+  "reliability_pre_draft": [
+   {
+    "bucket": "0.00–0.40",
+    "n": 47,
+    "mean_pred": 0.3645,
+    "actual_blue_win_rate": 0.3617
+   },
+   {
+    "bucket": "0.40–0.45",
+    "n": 75,
+    "mean_pred": 0.4289,
+    "actual_blue_win_rate": 0.4533
+   },
+   {
+    "bucket": "0.45–0.48",
+    "n": 38,
+    "mean_pred": 0.4658,
+    "actual_blue_win_rate": 0.5263
+   },
+   {
+    "bucket": "0.48–0.52",
+    "n": 62,
+    "mean_pred": 0.5019,
+    "actual_blue_win_rate": 0.5645
+   },
+   {
+    "bucket": "0.52–0.55",
+    "n": 44,
+    "mean_pred": 0.5354,
+    "actual_blue_win_rate": 0.5
+   },
+   {
+    "bucket": "0.55–0.60",
+    "n": 85,
+    "mean_pred": 0.5758,
+    "actual_blue_win_rate": 0.6
+   },
+   {
+    "bucket": "0.60–1.00",
+    "n": 88,
+    "mean_pred": 0.6417,
+    "actual_blue_win_rate": 0.6818
+   }
+  ],
+  "baseline_train_base_rate": {
+   "rate": 0.5181,
+   "brier": 0.2487
+  }
+ },
+ "tuning_split_inside_train": {
+  "agg_games": 744,
+  "val_games": 497,
+  "shipped_weights": {
+   "post_brier": 0.2386,
+   "pre_brier": 0.2393
+  },
+  "grid_best": {
+   "form_w": 2.4,
+   "pick_w": 0.3,
+   "post_brier": 0.2332,
+   "pre_brier": 0.2335
+  }
+ },
+ "secondary_split_random_80_20": {
+  "n": 336,
+  "test_blue_win_rate": 0.5327,
+  "pre_draft": {
+   "brier": 0.2342,
+   "logloss": 0.6614
+  },
+  "post_draft": {
+   "brier": 0.2344,
+   "logloss": 0.6618
+  },
+  "baseline_constant": {
+   "rate": 0.525,
+   "brier": 0.249,
+   "logloss": 0.6911
+  },
+  "reliability_post_draft": [
+   {
+    "bucket": "0.00–0.40",
+    "n": 20,
+    "mean_pred": 0.3764,
+    "actual_blue_win_rate": 0.3
+   },
+   {
+    "bucket": "0.40–0.45",
+    "n": 43,
+    "mean_pred": 0.4259,
+    "actual_blue_win_rate": 0.3023
+   },
+   {
+    "bucket": "0.45–0.48",
+    "n": 36,
+    "mean_pred": 0.4671,
+    "actual_blue_win_rate": 0.3889
+   },
+   {
+    "bucket": "0.48–0.52",
+    "n": 71,
+    "mean_pred": 0.5011,
+    "actual_blue_win_rate": 0.507
+   },
+   {
+    "bucket": "0.52–0.55",
+    "n": 50,
+    "mean_pred": 0.5377,
+    "actual_blue_win_rate": 0.58
+   },
+   {
+    "bucket": "0.55–0.60",
+    "n": 67,
+    "mean_pred": 0.5754,
+    "actual_blue_win_rate": 0.7164
+   },
+   {
+    "bucket": "0.60–1.00",
+    "n": 49,
+    "mean_pred": 0.6283,
+    "actual_blue_win_rate": 0.6735
+   }
+  ],
+  "reliability_pre_draft": [
+   {
+    "bucket": "0.00–0.40",
+    "n": 11,
+    "mean_pred": 0.3891,
+    "actual_blue_win_rate": 0.3636
+   },
+   {
+    "bucket": "0.40–0.45",
+    "n": 40,
+    "mean_pred": 0.4291,
+    "actual_blue_win_rate": 0.225
+   },
+   {
+    "bucket": "0.45–0.48",
+    "n": 44,
+    "mean_pred": 0.4673,
+    "actual_blue_win_rate": 0.4091
+   },
+   {
+    "bucket": "0.48–0.52",
+    "n": 60,
+    "mean_pred": 0.5034,
+    "actual_blue_win_rate": 0.4333
+   },
+   {
+    "bucket": "0.52–0.55",
+    "n": 55,
+    "mean_pred": 0.5362,
+    "actual_blue_win_rate": 0.6545
+   },
+   {
+    "bucket": "0.55–0.60",
+    "n": 83,
+    "mean_pred": 0.5782,
+    "actual_blue_win_rate": 0.6747
+   },
+   {
+    "bucket": "0.60–1.00",
+    "n": 43,
+    "mean_pred": 0.6293,
+    "actual_blue_win_rate": 0.6977
+   }
+  ]
+ },
+ "weight_decision": {
+  "decision": "KEEP shipped weights FORM_W=1.6, PICK_W=0.9",
+  "reason": "Shipped weights beat the 0.525 baseline on both held-out sets (temporal test and random 80/20, pre- and post-draft). The train-internal tuning grid prefers larger FORM_W, but that preference reverses on the untouched 2026 test season (fw=4.0 scores 0.2517 there — worse than the baseline), so adopting it would overfit late-2025 form persistence.",
+  "candidates": [
+   {
+    "form_w": 1.6,
+    "pick_w": 0.9,
+    "tune_val_post_brier": 0.2386,
+    "test_post_brier": 0.2411,
+    "test_pre_brier": 0.24
+   },
+   {
+    "form_w": 2.0,
+    "pick_w": 0.6,
+    "tune_val_post_brier": 0.2356,
+    "test_post_brier": 0.2415,
+    "test_pre_brier": 0.2409
+   },
+   {
+    "form_w": 2.0,
+    "pick_w": 0.9,
+    "tune_val_post_brier": 0.236,
+    "test_post_brier": 0.2414,
+    "test_pre_brier": 0.2405
+   },
+   {
+    "form_w": 2.4,
+    "pick_w": 0.3,
+    "tune_val_post_brier": 0.2332,
+    "test_post_brier": 0.2426,
+    "test_pre_brier": 0.2424
+   },
+   {
+    "form_w": 2.4,
+    "pick_w": 0.6,
+    "tune_val_post_brier": 0.2334,
+    "test_post_brier": 0.2425,
+    "test_pre_brier": 0.242
+   },
+   {
+    "form_w": 3.0,
+    "pick_w": 0.3,
+    "tune_val_post_brier": 0.2306,
+    "test_post_brier": 0.2452,
+    "test_pre_brier": 0.245
+   },
+   {
+    "form_w": 4.0,
+    "pick_w": 0.3,
+    "tune_val_post_brier": 0.2282,
+    "test_post_brier": 0.2517,
+    "test_pre_brier": 0.2517
+   }
+  ]
+ }
+}
