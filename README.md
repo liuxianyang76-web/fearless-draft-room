@@ -31,8 +31,9 @@ coaching staffs, built for the Cloud9 × JetBrains "Sky's The Limit" Hackathon
 **Run it**
 
 ```bash
-cd app
-python3 server.py          # then open http://localhost:8765
+python3 server.py          # run from this directory (server.py, public/
+                           # and data/ side by side), then open
+                           # http://localhost:8765
 ```
 
 No dependencies — Python 3 standard library only. The simulator engine
