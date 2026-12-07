@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Draft Room — Cloud9 × JetBrains Hackathon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Fearless Draft Room</h1>
+    <p class="tagline">Draft scouting &amp; Fearless Bo5 simulation for League of Legends coaches</p>
+  </div>
+  <div id="datasetStats" class="dataset-stats">loading data…</div>
+  <nav class="tabs">
+    <button data-tab="dossier" class="active">Team Dossier</button>
+    <button data-tab="sim">Fearless Simulator</button>
+    <button data-tab="brief">“How to Win” Brief</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ DOSSIER ============ -->
+  <section id="tab-dossier" class="tab active">
+    <div class="controls">
+      <label>Team
+        <select id="dossierTeam"></select>
+      </label>
+      <label>Slice
+        <select id="dossierSlice">
+          <option value="overall">Overall</option>
+          <option value="side:blue">Blue side</option>
+          <option value="side:red">Red side</option>
+          <option value="game:1">Game 1 of series</option>
+          <option value="game:2">Game 2 of series</option>
+          <option value="game:3">Game 3 of series</option>
+          <option value="game:4">Game 4 of series</option>
+          <option value="game:5">Game 5 of series</option>
+          <option value="patch">By patch…</option>
+        </select>
+      </label>
+      <label id="patchLabel" hidden>Patch
+        <select id="dossierPatch"></select>
+      </label>
+    </div>
+    <div id="teamHeader" class="team-header"></div>
+    <div id="sliceInfo" class="slice-info"></div>
+    <div class="tables">
+      <div>
+        <h3>Picks</h3>
+        <div id="pickTable"></div>
+      </div>
+      <div>
+        <h3>Bans</h3>
+        <div id="banTable"></div>
+      </div>
+    </div>
+    <p class="note">Rates are per game in the selected slice; the sample size (games) is
+      always shown. Phase 1 = first ban phase / first pick rotation (actions 1–6 of
+      that kind), Phase 2 = second ban phase / second pick rotation (actions 7–10).</p>
+  </section>
+
+  <!-- ============ SIMULATOR ============ -->
+  <section id="tab-sim" class="tab">
+    <div id="simSetup" class="controls">
+      <label>Your team <select id="simUserTeam"></select></label>
+      <label>Opponent <select id="simOppTeam"></select></label>
+      <label>Your Game 1 side
+        <select id="simUserSide"><option value="blue">Blue</option><option value="red">Red</option></select>
+      </label>
+      <label>Seed <input id="simSeed" type="number" value="42" style="width:6em"></label>
+      <button id="simStart" class="primary">Start Bo5</button>
+    </div>
+
+    <div id="simBoard" hidden>
+      <div class="sim-head">
+        <div id="seriesScore" class="series-score"></div>
+        <div id="simPrompt" class="sim-prompt"></div>
+        <button id="simRestart">Restart series</button>
+      </div>
+      <div class="meter-wrap">
+        <div class="meter-labels"><span id="meterBlueName"></span><span id="meterRedName"></span></div>
+        <div class="meter"><div id="meterBlue" class="meter-blue"></div></div>
+        <div class="meter-pcts"><span id="meterBluePct"></span><span id="meterRedPct"></span></div>
+        <div id="meterDelta" class="meter-delta"></div>
+      </div>
+      <div class="draft-board">
+        <div class="side-col blue">
+          <h4 id="blueName"></h4>
+          <div class="slot-label">Bans</div><div id="blueBans" class="slots"></div>
+          <div class="slot-label">Picks</div><div id="bluePicks" class="slots"></div>
+        </div>
+        <div class="pool-col">
+          <input id="champSearch" type="search" placeholder="Search champions…">
+          <div id="champGrid" class="champ-grid"></div>
+          <p class="note" id="fearlessInfo"></p>
+        </div>
+        <div class="side-col red">
+          <h4 id="redName"></h4>
+          <div class="slot-label">Bans</div><div id="redBans" class="slots"></div>
+          <div class="slot-label">Picks</div><div id="redPicks" class="slots"></div>
+        </div>
+      </div>
+      <div id="simLog" class="sim-log"></div>
+    </div>
+    <details class="method">
+      <summary>How the win-probability meter works (transparent heuristic — not a trained ML model)</summary>
+      <p>The meter is a logistic combination of: (1) the dataset blue-side win rate;
+      (2) each team's overall win rate (“form”), shrunk toward 50% with a 10-game prior;
+      (3) each picked champion's win-rate-when-picked, shrunk toward 50% with a 25-game prior;
+      (4) a forecast of each team's remaining picks (the average strength of its most-tended
+      still-available champions for this game number), so bans move the meter too.
+      Weights: form ×1.6, draft terms ×0.9; output clamped to 2–98%. Simulated game winners
+      are sampled from this probability with the seed you choose, so a series is reproducible.
+      The AI drafter picks/bans from the opponent's real tendency tables for the current
+      game number (falling back to overall tendencies when a slice has &lt;3 games).</p>
+      <p><b>Calibration (held-out, phase 2):</b> with aggregates rebuilt from patch 15.x games
+      only (n=1,241), the meter scored Brier 0.240 pre-draft / 0.241 post-draft on the 439
+      unseen patch 16.x games — better than the naive “always predict the 52.5% blue base
+      rate” baseline (0.248), and better on a random 80/20 split too (0.234 vs 0.249).
+      It is a calibrated-ish heuristic, not a sharp model: most predictions sit between
+      40% and 65%, which is honest for pro drafts. After every pick or ban, the line under
+      the meter shows how much that action moved it and which component caused the move.
+      Full method and numbers: <code>data/calibration.json</code>.</p>
+    </details>
+  </section>
+
+  <!-- ============ BRIEF ============ -->
+  <section id="tab-brief" class="tab">
+    <div class="controls">
+      <label>Opponent to brief against <select id="briefTeam"></select></label>
+      <button id="briefGen" class="primary">Generate brief</button>
+      <button id="briefDownload" disabled>Download .md</button>
+      <button id="briefPdf" disabled>Download PDF</button>
+    </div>
+    <p class="note">The brief assembles the opponent's draft tendencies (always with sample
+      sizes; slices under 10 games are flagged), derives up to five evidence-gated
+      “what to do about it” conclusions, adds a Fearless lockout watch — and, if you ran
+      one, the last simulated series summary. Download produces a Markdown file;
+      Download PDF opens a print-styled view of the same brief — choose
+      “Save as PDF” in the print dialog.</p>
+    <pre id="briefOut" class="brief-out">No brief generated yet.</pre>
+  </section>
+</main>
+
+<footer>
+  <p>Built on the official GRID starter data provided for the Cloud9 × JetBrains
+  “Sky’s The Limit” Hackathon (LCK · LEC · LCS · LTA, 2025–2026). Aggregates only —
+  no raw event data is distributed with this app. Data © GRID / Riot Games,
+  hackathon use only.</p>
+</footer>
+
+<script src="draftEngine.js"></script>
+<script src="briefGenerator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
