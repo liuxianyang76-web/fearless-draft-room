@@ -1,0 +1,266 @@
+[
+ {
+  "team_id": "53165",
+  "team_name": "Karmine Corp",
+  "games": 158,
+  "wins": 103
+ },
+ {
+  "team_id": "47351",
+  "team_name": "Cloud9 Kia",
+  "games": 140,
+  "wins": 88
+ },
+ {
+  "team_id": "47619",
+  "team_name": "Movistar KOI",
+  "games": 130,
+  "wins": 75
+ },
+ {
+  "team_id": "48179",
+  "team_name": "Dplus KIA",
+  "games": 129,
+  "wins": 71
+ },
+ {
+  "team_id": "47376",
+  "team_name": "Fnatic",
+  "games": 115,
+  "wins": 65
+ },
+ {
+  "team_id": "47558",
+  "team_name": "Gen.G Esports",
+  "games": 115,
+  "wins": 86
+ },
+ {
+  "team_id": "47380",
+  "team_name": "G2 Esports",
+  "games": 114,
+  "wins": 78
+ },
+ {
+  "team_id": "52747",
+  "team_name": "NONGSHIM RED FORCE",
+  "games": 114,
+  "wins": 44
+ },
+ {
+  "team_id": "406",
+  "team_name": "Hanwha Life Esports",
+  "games": 113,
+  "wins": 71
+ },
+ {
+  "team_id": "47363",
+  "team_name": "Team Liquid Alienware",
+  "games": 112,
+  "wins": 64
+ },
+ {
+  "team_id": "340",
+  "team_name": "FlyQuest",
+  "games": 112,
+  "wins": 75
+ },
+ {
+  "team_id": "407",
+  "team_name": "KT Rolster",
+  "games": 109,
+  "wins": 53
+ },
+ {
+  "team_id": "47494",
+  "team_name": "T1",
+  "games": 108,
+  "wins": 69
+ },
+ {
+  "team_id": "53168",
+  "team_name": "GIANTX",
+  "games": 103,
+  "wins": 48
+ },
+ {
+  "team_id": "4035",
+  "team_name": "BNK FearX",
+  "games": 102,
+  "wins": 44
+ },
+ {
+  "team_id": "47370",
+  "team_name": "Team Vitality",
+  "games": 97,
+  "wins": 49
+ },
+ {
+  "team_id": "52817",
+  "team_name": "OKSavingsBank BRION",
+  "games": 96,
+  "wins": 37
+ },
+ {
+  "team_id": "47961",
+  "team_name": "DRX",
+  "games": 95,
+  "wins": 38
+ },
+ {
+  "team_id": "53073",
+  "team_name": "Shopify Rebellion",
+  "games": 92,
+  "wins": 32
+ },
+ {
+  "team_id": "54198",
+  "team_name": "LYON",
+  "games": 92,
+  "wins": 51
+ },
+ {
+  "team_id": "3483",
+  "team_name": "DN FREECS",
+  "games": 87,
+  "wins": 21
+ },
+ {
+  "team_id": "47435",
+  "team_name": "Team Heretics",
+  "games": 85,
+  "wins": 27
+ },
+ {
+  "team_id": "52416",
+  "team_name": "Disguised",
+  "games": 85,
+  "wins": 32
+ },
+ {
+  "team_id": "52661",
+  "team_name": "Shifters",
+  "games": 77,
+  "wins": 27
+ },
+ {
+  "team_id": "47497",
+  "team_name": "100 Thieves",
+  "games": 69,
+  "wins": 40
+ },
+ {
+  "team_id": "47499",
+  "team_name": "Dignitas",
+  "games": 66,
+  "wins": 16
+ },
+ {
+  "team_id": "353",
+  "team_name": "SK Gaming",
+  "games": 65,
+  "wins": 17
+ },
+ {
+  "team_id": "52573",
+  "team_name": "RED Kalunga",
+  "games": 63,
+  "wins": 32
+ },
+ {
+  "team_id": "3389",
+  "team_name": "Pain Gaming",
+  "games": 61,
+  "wins": 32
+ },
+ {
+  "team_id": "48173",
+  "team_name": "Vivo Keyd Stars",
+  "games": 59,
+  "wins": 34
+ },
+ {
+  "team_id": "47960",
+  "team_name": "LOUD",
+  "games": 56,
+  "wins": 29
+ },
+ {
+  "team_id": "47389",
+  "team_name": "FURIA",
+  "games": 53,
+  "wins": 29
+ },
+ {
+  "team_id": "54284",
+  "team_name": "Isurus",
+  "games": 48,
+  "wins": 22
+ },
+ {
+  "team_id": "55749",
+  "team_name": "Natus Vincere",
+  "games": 47,
+  "wins": 19
+ },
+ {
+  "team_id": "56389",
+  "team_name": "Sentinels",
+  "games": 42,
+  "wins": 18
+ },
+ {
+  "team_id": "47757",
+  "team_name": "LEVIATÁN",
+  "games": 38,
+  "wins": 14
+ },
+ {
+  "team_id": "106",
+  "team_name": "Rogue",
+  "games": 29,
+  "wins": 6
+ },
+ {
+  "team_id": "48070",
+  "team_name": "Fluxo W7M",
+  "games": 29,
+  "wins": 4
+ },
+ {
+  "team_id": "20484",
+  "team_name": "Maryville University",
+  "games": 14,
+  "wins": 9
+ },
+ {
+  "team_id": "54398",
+  "team_name": "Los Ratones",
+  "games": 11,
+  "wins": 5
+ },
+ {
+  "team_id": "48007",
+  "team_name": "Karmine Corp Blue",
+  "games": 11,
+  "wins": 2
+ },
+ {
+  "team_id": "57774",
+  "team_name": "Cupid Esports",
+  "games": 9,
+  "wins": 3
+ },
+ {
+  "team_id": "46230",
+  "team_name": "Fuego",
+  "games": 6,
+  "wins": 0
+ },
+ {
+  "team_id": "46113",
+  "team_name": "Zeu5 Esports",
+  "games": 4,
+  "wins": 1
+ }
+]
