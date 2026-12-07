@@ -1,0 +1,21 @@
+# GRID hackathon data is licensed for hackathon use only and must NEVER be committed.
+# It lives outside this repo in ../data-raw/ — these patterns are belt-and-braces.
+data-raw/
+../data-raw/
+*.jsonl
+*.jsonl.zst
+*.zst
+*.parquet
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# OS / editors (note: .idea/ is intentionally NOT ignored — JetBrains evidence)
+.DS_Store
